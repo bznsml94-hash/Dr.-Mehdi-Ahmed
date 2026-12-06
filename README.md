@@ -33,7 +33,7 @@ python -m http.server 5590
 
 ## النشر على Vercel
 1. ادخل إلى https://vercel.com وسجّل الدخول بحساب GitHub.
-2. **Add New… → Project** ثم اختر المستودع `mehdi-dental-clinic` واضغط **Import**.
+2. **Add New… → Project** ثم اختر المستودع `Dr.-Mehdi-Ahmed` واضغط **Import**.
 3. الإعدادات: **Framework Preset = Other**، اترك **Build Command** و **Output Directory** فارغين، **Root Directory = ./**.
 4. اضغط **Deploy** — خلال دقيقة تحصل على رابط مثل `mehdi-dental-clinic.vercel.app`.
 5. (اختياري) ربط دومين: **Project → Settings → Domains → Add**.
