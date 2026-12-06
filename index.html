@@ -10,7 +10,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Dr. Mehdi Ahmed — Mehdi Dental Clinic, Batna" />
 <meta property="og:description" content="طبيب وجرّاح أسنان في باتنة — حالات حقيقية قبل وبعد، الخلع الجراحي لضرس العقل، وحجز سريع عبر واتساب." />
-<meta property="og:image" content="images/case-whitening.webp" />
+<meta property="og:image" content="images/clinic-interior.webp" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2313294b'/%3E%3Cpath d='M12 6.6c-1-.8-1.9-1.3-3.1-1.3-1.9 0-3 1.5-2.8 3.5.1 1.4.7 2.4 1.1 3.8.4 1.4.6 3 1 4.1.2.5.6.9 1 .9.7 0 1-.6 1.2-1.4l.4-1.9c.2-.9.6-1.3 1.1-1.3s.9.4 1.1 1.3l.4 1.9c.2.8.5 1.4 1.2 1.4.5 0 .8-.4 1-.9.4-1.1.6-2.7 1-4.1.4-1.4 1-2.4 1.1-3.8.2-2-.9-3.5-2.8-3.5-1.2 0-2.1.5-3.1 1.3z' fill='none' stroke='%2333b5d4' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
 <!-- Boot: language (Arabic default, French via ?lang=fr or the toggle) + adaptive rem before first paint -->
@@ -35,7 +35,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Onest:wght@400;500;600&display=swap" />
 <!-- HERO IMAGE (keep in sync with the main hero tile) -->
-<link rel="preload" as="image" href="images/case-whitening.webp" fetchpriority="high" />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link rel="preload" as="image" href="images/clinic-interior.webp" fetchpriority="high" />
 
 <script type="importmap">
 { "imports": { "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm" } }
@@ -493,38 +494,58 @@ html[dir="rtl"] .svc-body p { line-height:1.6; }
 }
 
 /* =========================================================
-   CASE GALLERY (combined before / after photos + lightbox)
+   BEFORE / AFTER
    ========================================================= */
 .results { background:var(--surface); border-radius:var(--radius-card-lg); margin-top:.75rem; padding-top:5rem; padding-bottom:5rem; }
 @media (min-width:640px) { .results { padding-top:6rem; padding-bottom:6rem; } }
 .res-head { display:flex; flex-direction:column; align-items:center; text-align:center; }
-.res-sub { max-width:38rem; margin-top:1rem; font-size:.95rem; line-height:1.7; color:var(--ink-soft); }
+.res-sub { max-width:36rem; margin-top:1rem; font-size:.95rem; line-height:1.7; color:var(--ink-soft); }
 .res-demo {
   margin-top:1rem; display:inline-flex; align-items:center; gap:.4rem; padding:.35rem .8rem;
   border:1px solid var(--hairline); border-radius:999px; background:var(--surface-card, #fff);
   font-size:.75rem; line-height:1.2; color:var(--ink-soft);
 }
 .res-demo svg { width:.9rem; height:.9rem; color:var(--brand); flex:none; }
-.gal-grid { margin:3rem auto 0; max-width:84rem; display:grid; grid-template-columns:1fr; gap:1.25rem; }
-@media (min-width:640px) { .gal-grid { grid-template-columns:repeat(2, 1fr); } }
-@media (min-width:1100px) { .gal-grid { grid-template-columns:repeat(4, 1fr); gap:1.25rem; } }
-.gal-card {
-  display:flex; flex-direction:column; width:100%; text-align:start; background:var(--background); border-radius:var(--radius-card); overflow:hidden;
-  box-shadow:0 18px 40px -26px rgba(19,41,75,.4); transition:box-shadow .35s, transform .45s var(--ease-expo); -webkit-tap-highlight-color:transparent;
+.ba-grid { margin:3rem auto 0; max-width:84rem; display:grid; grid-template-columns:1fr; gap:1.25rem; }
+@media (min-width:768px) { .ba-grid { grid-template-columns:repeat(3, 1fr); gap:1rem; } }
+@media (min-width:1024px) { .ba-grid { gap:1.5rem; } }
+.ba-card { background:var(--background); border-radius:var(--radius-card); overflow:hidden; box-shadow:0 18px 40px -26px rgba(19,41,75,.35); }
+.ba-frame {
+  position:relative; aspect-ratio:1 / 1; overflow:hidden; background:var(--hairline);
+  cursor:ew-resize; touch-action:pan-y; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
 }
-.gal-card:focus-visible { outline:3px solid var(--brand-light); outline-offset:3px; }
-@media (hover:hover) { .gal-card:hover { box-shadow:0 28px 56px -26px rgba(19,41,75,.5); transform:translateY(-4px); } .gal-card:hover .gal-media img { transform:scale(1.035); } }
-.gal-media { display:block; position:relative; aspect-ratio:4 / 5; overflow:hidden; background:var(--hairline); }
-.gal-media img { width:100%; height:100%; object-fit:cover; transition:transform .7s var(--ease-expo); }
-.gal-num { position:absolute; top:.75rem; inset-inline-start:.75rem; padding:.3rem .65rem; border-radius:var(--radius-pill); background:rgba(19,41,75,.6); color:#fff; font-size:.72rem; font-weight:600; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-.gal-zoom { position:absolute; top:.65rem; inset-inline-end:.65rem; width:2.5rem; height:2.5rem; border-radius:50%; display:grid; place-items:center; background:rgba(255,255,255,.92); color:var(--brand-deep); box-shadow:0 6px 16px -6px rgba(19,41,75,.45); }
-.gal-zoom svg { width:1.1rem; height:1.1rem; }
-.gal-meta { padding:1rem 1.15rem 1.2rem; }
-.gal-meta { display:flex; flex-direction:column; }
-.gal-t { font-size:1.02rem; line-height:1.45; font-weight:600; }
-.gal-d { margin-top:.2rem; font-size:.82rem; line-height:1.5; color:var(--ink-soft); }
+.ba-frame:focus-visible { outline:3px solid var(--brand-light); outline-offset:-3px; }
+.ba-frame img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; -webkit-user-drag:none; }
+.ba-before { will-change:clip-path; }
+.ba-line { position:absolute; top:0; bottom:0; left:50%; width:2px; margin-left:-1px; background:#fff; box-shadow:0 0 14px rgba(19,41,75,.35); pointer-events:none; }
+.ba-handle {
+  position:absolute; top:50%; left:50%; width:3rem; height:3rem; margin:-1.5rem 0 0 -1.5rem;
+  border-radius:var(--radius-pill); background:#fff; color:var(--brand); display:grid; place-items:center;
+  box-shadow:0 8px 24px -6px rgba(19,41,75,.5); pointer-events:none; transition:transform .3s var(--ease-expo), box-shadow .3s;
+}
+.ba-handle svg { width:1.25rem; height:1.25rem; }
+.ba-frame.is-drag .ba-handle, .ba-frame:hover .ba-handle { transform:scale(1.08); box-shadow:0 0 0 3px var(--brand-light), 0 8px 24px -6px rgba(19,41,75,.5); }
+.ba-label {
+  position:absolute; top:.75rem; border-radius:var(--radius-pill); font-size:.65rem; line-height:1; font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase; padding:.45rem .8rem; pointer-events:none;
+  box-shadow:0 4px 12px -4px rgba(19,41,75,.35); transition:opacity .2s;
+}
+html[dir="rtl"] .ba-label { font-size:.78rem; letter-spacing:0; padding:.4rem .85rem; }
+.ba-label--before { inset-inline-start:.75rem; background:#fff; color:var(--ink); }
+.ba-label--after { inset-inline-end:.75rem; background:var(--brand); color:#fff; }
+.ba-meta { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1rem 1.25rem; }
+.ba-meta h3 { font-size:1.05rem; line-height:1.5rem; font-weight:600; letter-spacing:-.01em; }
+.ba-meta p { font-size:.8rem; line-height:1.25rem; color:var(--ink-soft); margin-top:.1rem; }
+.ba-hint { display:inline-flex; align-items:center; gap:.35rem; flex:none; font-size:.8rem; color:var(--ink-soft); }
+.ba-hint svg { width:1rem; height:1rem; color:var(--brand); }
 .ba-foot { margin-top:2.5rem; display:flex; flex-direction:column; align-items:center; gap:1rem; text-align:center; }
-.ba-note { font-size:.78rem; color:var(--ink-soft); opacity:.9; max-width:36rem; }
+.ba-note { font-size:.78rem; color:var(--ink-soft); opacity:.9; }
+
+/* Mehdi: 4 cases, landscape frames (the clinic's photos are wide) */
+.ba-frame { aspect-ratio:4 / 3; }
+@media (min-width:768px) { .ba-grid { grid-template-columns:repeat(2, 1fr); } }
+@media (min-width:1200px) { .ba-grid { grid-template-columns:repeat(4, 1fr); } }
+.ba-meta { flex-wrap:wrap; }
 
 /* lightbox */
 .lb { position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; padding:4.5rem 1rem 1.5rem; opacity:0; transition:opacity .3s; }
@@ -902,6 +923,24 @@ html[dir="rtl"] .wa-tip { transform:translateX(-8px); font-size:.82rem; }
 .loc-social svg { width:1rem; height:1rem; color:#dd2a7b; }
 .loc-small { display:block; margin-top:.25rem; font-size:.8rem; color:var(--ink-soft); }
 .f-addr a { unicode-bidi:isolate; }
+
+/* wisdom-tooth case slider (scroll-snap: native swipe on touch, drag with the mouse) */
+.sg-slider { position:relative; min-width:0; }
+@media (min-width:1024px) { .sg-slider { position:sticky; top:1.5rem; } }
+.sg-track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none; border-radius:1.4rem; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; touch-action:pan-x pan-y; background:#0c1424; box-shadow:0 26px 50px -30px rgba(19,41,75,.6); }
+.sg-track::-webkit-scrollbar { display:none; }
+.sg-track:focus-visible { outline:3px solid var(--brand-light); outline-offset:3px; }
+.sg-track.is-dragging { scroll-snap-type:none; scroll-behavior:auto; cursor:grabbing; user-select:none; }
+@media (hover:hover) and (pointer:fine) { .sg-track { cursor:grab; } }
+.sg-slide { flex:0 0 100%; scroll-snap-align:start; }
+.sg-slide .sg-shot { aspect-ratio:4 / 3; border-radius:0; }
+.sg-slide .sg-shot img { -webkit-user-drag:none; pointer-events:none; }
+.sg-slide .sg-cap { display:flex; align-items:center; gap:.55rem; inset-inline-end:4rem; }
+.sg-slide .sg-zoom { top:auto; bottom:.75rem; }
+.sg-tag { flex:none; padding:.3rem .75rem; border-radius:var(--radius-pill); background:#fff; color:var(--ink); font-size:.75rem; font-weight:600; }
+.sg-tag--after { background:var(--brand); color:#fff; }
+.sg-ctrl { margin-top:1rem; display:flex; align-items:center; justify-content:center; gap:1rem; }
+.sg-count { font-size:.8rem; color:var(--ink-soft); min-width:3.5rem; text-align:center; }
 </style>
 <noscript><style>.loader{display:none}</style></noscript>
 <!-- Leaflet (interactive OpenStreetMap map in the location section) -->
@@ -961,7 +1000,7 @@ html[dir="rtl"] .wa-tip { transform:translateX(-8px); font-size:.82rem; }
     <div class="hero-plate" aria-hidden="true">
       <div class="hero-plate-inner" id="heroPlate">
         <!-- HERO BACKGROUND (blurred clinic interior) -->
-        <img class="hero-bg" src="images/clinic-room.webp" alt="" decoding="async" />
+        <img class="hero-bg" src="images/clinic-interior.webp" alt="" decoding="async" />
         <div class="hero-overlay"></div>
       </div>
     </div>
@@ -1004,11 +1043,11 @@ html[dir="rtl"] .wa-tip { transform:translateX(-8px); font-size:.82rem; }
             <a href="https://www.instagram.com/dr_mehdi_ahmed/" target="_blank" rel="noopener noreferrer" dir="ltr"><svg aria-hidden="true"><use href="#i-instagram"/></svg>@dr_mehdi_ahmed</a>
           </div>
         </div>
-        <!-- Real case photos from the clinic (combined before / after) -->
+        <!-- HERO PHOTOS: main = clinic interior (screenshot 122458); small tiles = real cases -->
         <div class="hero-bento">
-          <figure class="hero-tile hero-tile--main"><img src="images/case-whitening.webp" style="object-position:center 30%" alt="" fetchpriority="high" decoding="async" data-i18n-attr="alt:hero.imgAlt" /></figure>
-          <figure class="hero-tile"><img src="images/xray-closeup.webp" alt="" decoding="async" data-i18n-attr="alt:hero.xrayAlt" /></figure>
-          <figure class="hero-tile"><img src="images/case-denture.webp" style="object-position:center 82%" alt="" decoding="async" data-i18n-attr="alt:hero.dentureAlt" /></figure>
+          <figure class="hero-tile hero-tile--main"><img src="images/clinic-interior.webp" style="object-position:58% center" alt="" fetchpriority="high" decoding="async" data-i18n-attr="alt:hero.imgAlt" /></figure>
+          <figure class="hero-tile"><img src="images/wisdom-xray-closeup.webp" alt="" decoding="async" data-i18n-attr="alt:hero.xrayAlt" /></figure>
+          <figure class="hero-tile"><img src="images/ba-whitening-after.webp" alt="" decoding="async" data-i18n-attr="alt:hero.smileAlt" /></figure>
         </div>
       </div>
     </div>
@@ -1036,7 +1075,7 @@ html[dir="rtl"] .wa-tip { transform:translateX(-8px); font-size:.82rem; }
     <div class="ab-grid">
       <aside class="ab-card" data-iv="y:36" data-iv-cfg="190,26">
         <figure class="ab-cover">
-          <img src="images/clinic-room.webp" alt="" loading="lazy" decoding="async" data-i18n-attr="alt:about.roomAlt" />
+          <img src="images/clinic-interior.webp" alt="" loading="lazy" decoding="async" data-i18n-attr="alt:about.roomAlt" />
           <figcaption><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="about.roomCap"></span></figcaption>
         </figure>
         <div class="ab-avatar">
@@ -1087,9 +1126,9 @@ html[dir="rtl"] .wa-tip { transform:translateX(-8px); font-size:.82rem; }
     <ul class="svc-grid" id="svcGrid"></ul>
   </section>
 
-  <!-- ================= CASE GALLERY (before / after) =================
-       Add a case: put the image in images/, add { src } to MEDIA.cases and a { title, meta } entry
-       to results.cases in BOTH languages (same order). -->
+  <!-- ================= BEFORE / AFTER (drag to compare) =================
+       Add a case: put a before + after image of the SAME size/framing in images/ (ba-<name>-before/after.webp),
+       add them to MEDIA.cases and a { title, meta } entry to results.cases in BOTH languages (same order). -->
   <section class="results px" id="results" aria-labelledby="results-title">
     <div class="res-head">
       <span class="eyebrow" data-i18n="results.eyebrow"></span>
@@ -1097,7 +1136,7 @@ html[dir="rtl"] .wa-tip { transform:translateX(-8px); font-size:.82rem; }
       <p class="res-sub" data-i18n="results.sub"></p>
       <span class="res-demo"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="results.demo"></span></span>
     </div>
-    <div class="gal-grid" id="galGrid"></div>
+    <div class="ba-grid" id="baGrid"></div>
     <div class="ba-foot" data-iv="y:20" data-iv-cfg="200,24">
       <a class="pill pill--solid" data-wa="" target="_blank" rel="noopener noreferrer">
         <svg class="pill-wa" aria-hidden="true"><use href="#i-wa"/></svg>
@@ -1108,25 +1147,22 @@ html[dir="rtl"] .wa-tip { transform:translateX(-8px); font-size:.82rem; }
     </div>
   </section>
 
-  <!-- ================= SURGERY CASE: IMPACTED WISDOM TOOTH =================
-       X-rays: images/xray-panoramic.webp (screenshot 111003) + images/xray-closeup.webp (screenshot 111013).
-       The photo of the extracted tooth is intentionally NOT shown on the public site. -->
+  <!-- ================= WISDOM TOOTH CASE (standalone section) =================
+       Slider photos (as published by the doctor): images/wisdom-xray-panoramic.webp (122912),
+       images/wisdom-xray-closeup.webp (122917), images/wisdom-tooth-after.webp (122922).
+       Add / reorder slides in MEDIA.wisdom + surgery.slides (both languages). -->
   <section class="surgery px" id="surgery" aria-labelledby="surgery-title">
     <div class="sg-grid">
-      <div class="sg-media" data-iv="y:36" data-iv-cfg="190,26">
-        <button class="sg-shot sg-shot--main" type="button" data-lb="xray:0">
-          <img src="images/xray-panoramic.webp" alt="" loading="lazy" decoding="async" data-i18n-attr="alt:surgery.xrays.0.alt" />
-          <span class="sg-zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
-          <span class="sg-cap" data-i18n="surgery.xrays.0.cap"></span>
-        </button>
-        <button class="sg-shot" type="button" data-lb="xray:1">
-          <img src="images/xray-closeup.webp" alt="" loading="lazy" decoding="async" data-i18n-attr="alt:surgery.xrays.1.alt" />
-          <span class="sg-zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
-          <span class="sg-cap" data-i18n="surgery.xrays.1.cap"></span>
-        </button>
-        <div class="sg-tile">
-          <svg aria-hidden="true"><use href="#i-shield"/></svg>
-          <p data-i18n="surgery.tile"></p>
+      <div class="sg-slider" data-iv="y:36" data-iv-cfg="190,26">
+        <div class="sg-track" id="sgTrack" tabindex="0" role="region" aria-roledescription="carousel" data-i18n-attr="aria-label:surgery.region"></div>
+        <div class="sg-ctrl">
+          <button class="arrow-btn" id="sgPrev" type="button" data-i18n-attr="aria-label:surgery.prev">
+            <span class="ab-in"><svg class="flip-prev" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </button>
+          <div class="dots" id="sgDots" role="group"></div>
+          <button class="arrow-btn arrow-btn--solid" id="sgNext" type="button" data-i18n-attr="aria-label:surgery.next">
+            <span class="ab-in"><svg class="dir-flip" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </button>
         </div>
       </div>
       <div class="sg-body">
@@ -1425,10 +1461,10 @@ html[dir="rtl"] .wa-tip { transform:translateX(-8px); font-size:.82rem; }
    ===================================================================== */
 const CLINIC = {
   /* ▶ PHONES / WHATSAPP — both numbers are shown everywhere; index 0 is the main booking number.
-       wa = international format, digits only (213 = Algeria, without the leading 0). */
+       wa = international format, digits only (213 = Algeria, without the leading 0); wa: null = no WhatsApp button. */
   phones: [
     { display: '0799 52 96 23', tel: '+213799529623', wa: '213799529623' },
-    { display: '0561 64 49 82', tel: '+213561644982', wa: '213561644982' },
+    { display: '0561 64 49 82', tel: '+213561644982', wa: null }, // calls only (no WhatsApp on this number)
   ],
   /* ▶ SOCIAL MEDIA */
   social: [
@@ -1455,35 +1491,38 @@ const CLINIC = {
 };
 
 /* Local path (contains "/" or ".") is used as-is. */
-const SRC = (v) => v;
+/* Images: local path (contains "/" or ".") is used as-is; anything else is treated as an Unsplash photo ID. */
+const IMG = (id, w, h) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}${h ? `&h=${h}` : ''}&q=80`;
+const SRC = (v, w, h) => (/[/.]/.test(v) ? v : IMG(v, w, h));
 
 const MEDIA = {
   /* Hero mini-slider (bottom of the hero). Order matches hero.slides. */
   slides: [
-    { src: 'images/xray-closeup.webp', href: '#surgery' },
-    { src: 'images/case-denture.webp', href: '#results', pos: 'center 85%' },
-    { src: 'images/case-scaling.webp', href: '#results', pos: 'center 85%' },
+    { src: 'images/wisdom-xray-closeup.webp', href: '#surgery' },
+    { src: 'images/ba-denture-after.webp', href: '#results' },
+    { src: 'images/ba-scaling-after.webp', href: '#results' },
   ],
-  /* Services — order matches services.items. pos = which part of the photo is shown in the card. */
+  /* Services (same card style as the demo) — order matches services.items. */
   services: [
-    { id: 'images/xray-closeup.webp', icon: 'surgery', pos: 'center 55%' },
-    { id: 'images/case-scaling.webp', icon: 'shield', pos: 'center 88%' },
-    { id: 'images/case-whitening.webp', icon: 'sparkle', pos: 'center 12%' },
-    { id: 'images/case-denture.webp', icon: 'smile', pos: 'center 80%' },
-    { id: 'images/case-partial.webp', icon: 'check', pos: 'center 84%' },
+    { id: '1606811971618-4486d14f3f99', icon: 'shield' },
+    { id: 'images/smile-veneers.webp', icon: 'sparkle', pos: 'center 62%' },
+    { id: '1593022356769-11f762e25ed9', icon: 'smile' },
+    { id: '1663182245833-7dd667277043', icon: 'check' },
     { id: 'images/root-canal.webp', icon: 'tooth', pos: 'center 45%' },
+    { id: '1777445826358-f95518f49b44', icon: 'clock' },
   ],
-  /* CASE GALLERY — the clinic's own combined before/after photos. Order matches results.cases. */
+  /* BEFORE / AFTER — the clinic's real cases, split into aligned before / after crops. Order matches results.cases. */
   cases: [
-    { src: 'images/case-scaling.webp' },
-    { src: 'images/case-denture.webp' },
-    { src: 'images/case-partial.webp' },
-    { src: 'images/case-whitening.webp' },
+    { before: 'images/ba-scaling-before.webp', after: 'images/ba-scaling-after.webp' },
+    { before: 'images/ba-denture-before.webp', after: 'images/ba-denture-after.webp' },
+    { before: 'images/ba-partial-before.webp', after: 'images/ba-partial-after.webp' },
+    { before: 'images/ba-whitening-before.webp', after: 'images/ba-whitening-after.webp' },
   ],
-  /* Wisdom-tooth surgery X-rays. Order matches surgery.xrays. */
-  xrays: [
-    { src: 'images/xray-panoramic.webp' },
-    { src: 'images/xray-closeup.webp' },
+  /* Wisdom-tooth case slider. Order matches surgery.slides. after: true = "after" tag. */
+  wisdom: [
+    { src: 'images/wisdom-xray-panoramic.webp' },
+    { src: 'images/wisdom-xray-closeup.webp' },
+    { src: 'images/wisdom-tooth-after.webp', after: true },
   ],
 };
 
@@ -1515,9 +1554,9 @@ const I18N = {
       title: 'Mehdi Dental Clinic',
       tagline: ['طب وجراحة الأسنان', 'د. مهدي أحمد — باتنة'],
       lead: 'الدكتور مهدي أحمد، طبيب وجرّاح أسنان في باتنة. علاج يبدأ بتشخيص واضح وينتهي بنتيجة تطمئن لها — من الخلع الجراحي لضرس العقل إلى تنظيف الجير والتبييض والتركيبات، مع نتائج حقيقية ينشرها باستمرار على إنستغرام.',
-      imgAlt: 'حالة تبييض أسنان حقيقية قبل وبعد في عيادة مهدي',
+      imgAlt: 'داخل عيادة مهدي لطب الأسنان في باتنة: كرسي العلاج والتجهيزات',
       xrayAlt: 'صورة أشعة لضرس عقل سفلي مطمور',
-      dentureAlt: 'نتيجة طقم أسنان كامل في عيادة مهدي',
+      smileAlt: 'ابتسامة بعد تبييض الأسنان في عيادة مهدي',
       rating: 'تقييم Google · 17 مراجعة',
       slideGoto: 'عرض الشريحة',
       slides: [
@@ -1554,27 +1593,31 @@ const I18N = {
     },
     services: {
       eyebrow: 'الخدمات',
-      title: ['علاجات بنتائج', 'تراها بنفسك'],
+      title: ['رعاية لكل', 'ابتسامة'],
       book: 'احجز عبر واتساب',
       items: [
-        { title: 'الجراحة الفموية وضرس العقل', desc: 'خلع جراحي للأضراس المطمورة والمعقّدة بعد التشخيص بالأشعة، تحت تخدير موضعي وبخطوات مدروسة.', alt: 'أشعة ضرس عقل مطمور قبل الخلع الجراحي' },
-        { title: 'تنظيف الجير وصحة اللثة', desc: 'إزالة الجير والتصبغات وتلميع الأسنان لحماية اللثة واستعادة نظافة الابتسامة وإشراقها.', alt: 'أسنان نظيفة بعد إزالة الجير' },
-        { title: 'التبييض وتجميل الابتسامة', desc: 'تفتيح لون الأسنان وتحسين مظهر الابتسامة بخطة تناسب حالتك.', alt: 'ابتسامة بعد تبييض الأسنان' },
-        { title: 'الأطقم الكاملة', desc: 'تعويض كامل للأسنان المفقودة بطقم مريح يعيد المضغ والابتسامة والثقة.', alt: 'طقم أسنان كامل بعد التركيب' },
-        { title: 'التعويض الجزئي للأسنان', desc: 'تعويض سن أو عدة أسنان مفقودة بتركيبة جزئية متناسقة مع أسنانك الطبيعية.', alt: 'ابتسامة بعد تعويض سن أمامي مفقود' },
+        { title: 'تنظيف الجير وصحة اللثة', desc: 'إزالة الجير والتصبغات وتلميع الأسنان لحماية اللثة واستعادة نظافة الابتسامة وإشراقها.', alt: 'فحص الأسنان بالمرآة والأدوات' },
+        { title: 'التبييض وتجميل الابتسامة', desc: 'تفتيح لون الأسنان وتحسين مظهر الابتسامة بخطة تناسب حالتك.', alt: 'لقطة قريبة لابتسامة ناصعة' },
+        { title: 'الأطقم الكاملة', desc: 'تعويض كامل للأسنان المفقودة بطقم مريح يعيد المضغ والابتسامة والثقة.', alt: 'نموذج فك وأسنان لتوضيح التعويضات السنية' },
+        { title: 'التعويض الجزئي للأسنان', desc: 'تعويض سن أو عدة أسنان مفقودة بتركيبة جزئية متناسقة مع أسنانك الطبيعية.', alt: 'لقطة قريبة لأسنان متناسقة' },
         { title: 'علاج العصب والحشوات', desc: 'علاج التسوس وقناة الجذر للحفاظ على السن الطبيعي وتخفيف الألم.', alt: 'نموذج تعليمي لمقطع سن يوضح العصب وقناة الجذر' },
+        { title: 'الفحص والاستشارة', desc: 'فحص شامل وتشخيص واضح، مع خطة علاج تُشرح لك بالتفصيل قبل البدء.', alt: 'طبيب يشرح على نموذج أسنان' },
       ],
     },
     results: {
-      eyebrow: 'معرض الحالات',
-      title: ['قبل وبعد', 'حالات حقيقية'],
-      sub: 'صور حقيقية لحالات عولجت في العيادة كما نشرها الطبيب. اضغط على أي حالة لتكبيرها ومشاهدتها بالتفصيل.',
+      eyebrow: 'نتائج العلاج',
+      title: ['قبل', 'وبعد'],
+      sub: 'نتائج حقيقية لحالات عالجها الطبيب في العيادة. اسحب الفاصل يميناً ويساراً للمقارنة.',
       demo: 'صور حقيقية من العيادة',
-      open: 'تكبير الحالة: {s}',
+      before: 'قبل', after: 'بعد',
+      sliderLabel: 'مقارنة قبل وبعد: {s}',
+      beforeAlt: 'قبل العلاج — {s}',
+      afterAlt: 'بعد العلاج — {s}',
+      howTitle: 'اسحب للمقارنة',
       cases: [
-        { title: 'تنظيف الجير وتلميع الأسنان', meta: 'إزالة الجير المتراكم والتصبغات حول اللثة' },
+        { title: 'تنظيف الجير', meta: 'إزالة الجير والتصبغات حول اللثة' },
         { title: 'طقم أسنان كامل', meta: 'تعويض كامل للأسنان المفقودة' },
-        { title: 'تعويض سن أمامي مفقود', meta: 'تركيبة جزئية تعيد تناسق الابتسامة' },
+        { title: 'تعويض سن أمامي', meta: 'تركيبة جزئية تعيد تناسق الابتسامة' },
         { title: 'تبييض الأسنان', meta: 'ابتسامة أفتح وأكثر إشراقاً' },
       ],
       cta: 'احجز استشارتك',
@@ -1583,12 +1626,16 @@ const I18N = {
       counter: '{i} من {n}',
     },
     surgery: {
-      eyebrow: 'حالة جراحية',
-      title: ['الخلع الجراحي', 'لضرس العقل المطمور'],
-      sub: 'ضرس العقل المطمور ضرسٌ لم يجد مساحة كافية للبزوغ، فبقي داخل العظم أو مائلاً نحو الضرس المجاور، وقد يسبب ألماً أو التهاباً أو ضغطاً على الأسنان. في هذه الحالة كشفت الأشعة البانورامية ضرس عقل سفلياً مطموراً ومائلاً، فتمت إزالته جراحياً بأمان وبخطوات مدروسة.',
-      xrays: [
-        { cap: 'الأشعة البانورامية — أساس التشخيص', alt: 'الطبيب يحمل صورة أشعة بانورامية لحالة ضرس عقل مطمور' },
-        { cap: 'الضرس المطمور والمائل', alt: 'صورة أشعة مقرّبة تُظهر ضرس العقل السفلي المطمور والمائل نحو الضرس المجاور' },
+      eyebrow: 'حالة من حساب الطبيب',
+      title: ['خلع ضرس عقل', 'سفلي مطمور'],
+      sub: 'ضرس العقل المطمور ضرسٌ لم يجد مساحة كافية للبزوغ، فبقي داخل العظم أو مائلاً نحو الضرس المجاور، وقد يسبب ألماً أو التهاباً أو ضغطاً على الأسنان. هذه حالة نشرها الطبيب على حسابه: الأشعة قبل الخلع تُظهر ضرس عقل سفلياً مطموراً، ثم الضرس بعد إزالته جراحياً بأمان وبخطوات مدروسة.',
+      region: 'صور حالة خلع ضرس العقل — اسحب أو استخدم الأسهم',
+      prev: 'الصورة السابقة', next: 'الصورة التالية', goto: 'عرض الصورة',
+      before: 'قبل', after: 'بعد', zoom: 'تكبير: {s}',
+      slides: [
+        { cap: 'الأشعة البانورامية قبل الخلع', alt: 'أشعة بانورامية تُظهر ضرس عقل سفلي مطمور مع أسهم تحدد موضعه' },
+        { cap: 'الضرس المطمور والمائل — صورة مقرّبة', alt: 'صورة أشعة مقرّبة لضرس العقل السفلي المطمور والمائل نحو الضرس المجاور' },
+        { cap: 'الضرس بعد الخلع الجراحي', alt: 'ضرس العقل بعد خلعه جراحياً' },
       ],
       tile: 'كل خطوة تُشرح لك مسبقاً، لتدخل العملية وأنت مطمئن.',
       stepsTitle: 'كيف تتم العملية؟',
@@ -1616,7 +1663,7 @@ const I18N = {
         { title: '4.8 ★ على Google', desc: 'تقييم مرضى العيادة على خرائط Google من 17 مراجعة.' },
         { title: 'جرّاح أسنان', desc: 'خبرة في الحالات الجراحية مثل ضرس العقل المطمور، إلى جانب العلاجات اليومية.' },
         { title: 'نتائج منشورة', desc: 'حالات قبل وبعد حقيقية يشاركها الطبيب باستمرار على إنستغرام.' },
-        { title: 'حجز سهل', desc: 'رقمان للاتصال والواتساب، وأوقات عمل ممتدة طوال الأسبوع.' },
+        { title: 'حجز سهل', desc: 'رقمان للاتصال وواتساب للحجز السريع، وأوقات عمل ممتدة طوال الأسبوع.' },
       ],
     },
     testimonials: {
@@ -1650,7 +1697,7 @@ const I18N = {
       sub: 'إجابات واضحة عن أكثر ما يسأل عنه المرضى قبل زيارتهم الأولى.',
       items: [
         { q: 'كيف أحجز موعداً؟',
-          a: 'اتصل بنا أو راسلنا عبر واتساب على أحد الرقمين ⁦0799 52 96 23⁩ أو ⁦0561 64 49 82⁩، وسنقترح عليك أقرب موعد متاح ونؤكده لك.',
+          a: 'اتصل بنا على ⁦0799 52 96 23⁩ أو ⁦0561 64 49 82⁩، أو راسلنا عبر واتساب على ⁦0799 52 96 23⁩، وسنقترح عليك أقرب موعد متاح ونؤكده لك.',
           link: 'احجز الآن عبر واتساب', href: 'wa' },
         { q: 'هل الخلع الجراحي لضرس العقل مؤلم؟',
           a: 'يُجرى الإجراء تحت تخدير موضعي، لذلك لا يُشعر عادةً بالألم أثناءه. بعده قد يظهر تورّم أو انزعاج خفيف في الأيام الأولى، ويخفّ تدريجياً مع الأدوية الموصوفة واتباع التعليمات.',
@@ -1670,7 +1717,7 @@ const I18N = {
     location: {
       eyebrow: 'الحجز والموقع',
       title: ['احجز موعدك', 'وزُرنا في باتنة'],
-      sub: 'الحجز بالاتصال أو عبر واتساب على أحد الرقمين. افتح موقع العيادة في خرائط Google للحصول على الاتجاهات مباشرة.',
+      sub: 'الحجز بالاتصال على أحد الرقمين أو عبر واتساب على ⁦0799 52 96 23⁩. افتح موقع العيادة في خرائط Google للحصول على الاتجاهات مباشرة.',
       phoneLabel: 'الهاتف والواتساب',
       call: 'اتصال', whatsapp: 'واتساب',
       callAria: 'اتصال بالرقم {s}', waAria: 'مراسلة الرقم {s} عبر واتساب',
@@ -1748,9 +1795,9 @@ const I18N = {
       title: 'Mehdi Dental Clinic',
       tagline: ['Chirurgien-dentiste', 'Dr Mehdi Ahmed — Batna'],
       lead: 'Le Dr Mehdi Ahmed, chirurgien-dentiste à Batna. Des soins qui commencent par un diagnostic clair et se terminent par un résultat rassurant — de l’extraction chirurgicale des dents de sagesse au détartrage, au blanchiment et aux prothèses, avec de vrais résultats partagés régulièrement sur Instagram.',
-      imgAlt: 'Cas réel de blanchiment dentaire avant / après au cabinet Mehdi',
+      imgAlt: 'Le cabinet Mehdi Dental Clinic à Batna : fauteuil et équipements',
       xrayAlt: 'Radiographie d’une dent de sagesse inférieure incluse',
-      dentureAlt: 'Résultat d’une prothèse complète au cabinet Mehdi',
+      smileAlt: 'Sourire après blanchiment au cabinet Mehdi',
       rating: 'Note Google · 17 avis',
       slideGoto: 'Afficher la diapositive',
       slides: [
@@ -1787,28 +1834,32 @@ const I18N = {
     },
     services: {
       eyebrow: 'Soins',
-      title: ['Des soins aux résultats', 'que vous voyez'],
+      title: ['Des soins pour', 'chaque sourire'],
       book: 'Rendez-vous WhatsApp',
       items: [
-        { title: 'Chirurgie buccale & dents de sagesse', desc: 'Extraction chirurgicale des dents incluses ou complexes après bilan radiologique, sous anesthésie locale et par étapes maîtrisées.', alt: 'Radiographie d’une dent de sagesse incluse avant extraction' },
-        { title: 'Détartrage & santé des gencives', desc: 'Élimination du tartre et des taches, polissage des dents pour protéger les gencives et retrouver un sourire net.', alt: 'Dents propres après détartrage' },
-        { title: 'Blanchiment & esthétique', desc: 'Éclaircissement des dents et amélioration du sourire selon un plan adapté à votre cas.', alt: 'Sourire après blanchiment dentaire' },
-        { title: 'Prothèses complètes', desc: 'Remplacement complet des dents manquantes par une prothèse confortable qui redonne mastication, sourire et confiance.', alt: 'Prothèse dentaire complète après pose' },
-        { title: 'Prothèse partielle', desc: 'Remplacement d’une ou plusieurs dents manquantes par une prothèse partielle en harmonie avec vos dents naturelles.', alt: 'Sourire après remplacement d’une incisive manquante' },
+        { title: 'Détartrage & gencives', desc: 'Élimination du tartre et des taches, polissage des dents pour protéger les gencives et retrouver un sourire net.', alt: 'Examen dentaire au miroir et aux instruments' },
+        { title: 'Blanchiment & esthétique', desc: 'Éclaircissement des dents et amélioration du sourire selon un plan adapté à votre cas.', alt: 'Gros plan d’un sourire éclatant' },
+        { title: 'Prothèses complètes', desc: 'Remplacement complet des dents manquantes par une prothèse confortable qui redonne mastication, sourire et confiance.', alt: 'Modèle de mâchoire illustrant les prothèses dentaires' },
+        { title: 'Prothèse partielle', desc: 'Remplacement d’une ou plusieurs dents manquantes par une prothèse partielle en harmonie avec vos dents naturelles.', alt: 'Gros plan de dents harmonieuses' },
         { title: 'Soins canalaires & obturations', desc: 'Traitement des caries et dévitalisation pour conserver la dent naturelle et soulager la douleur.', alt: 'Modèle pédagogique en coupe montrant le nerf et le canal radiculaire' },
+        { title: 'Examen & consultation', desc: 'Un examen complet, un diagnostic clair et un plan de traitement expliqué en détail avant de commencer.', alt: 'Dentiste expliquant sur un modèle dentaire' },
       ],
     },
     results: {
-      eyebrow: 'Cas cliniques',
-      title: ['Avant / après', 'de vrais cas'],
-      sub: 'Photos réelles de cas traités au cabinet, telles que publiées par le docteur. Touchez un cas pour l’agrandir et le voir en détail.',
+      eyebrow: 'Résultats',
+      title: ['Avant', '& après'],
+      sub: 'De vrais cas traités au cabinet. Faites glisser le curseur à gauche et à droite pour comparer.',
       demo: 'Photos réelles du cabinet',
-      open: 'Agrandir le cas : {s}',
+      before: 'Avant', after: 'Après',
+      sliderLabel: 'Comparaison avant / après : {s}',
+      beforeAlt: 'Avant le traitement — {s}',
+      afterAlt: 'Après le traitement — {s}',
+      howTitle: 'Glisser pour comparer',
       cases: [
-        { title: 'Détartrage & polissage', meta: 'Élimination du tartre et des taches autour des gencives' },
+        { title: 'Détartrage', meta: 'Tartre et taches éliminés autour des gencives' },
         { title: 'Prothèse complète', meta: 'Remplacement complet des dents manquantes' },
-        { title: 'Incisive manquante remplacée', meta: 'Prothèse partielle qui rétablit l’harmonie du sourire' },
-        { title: 'Blanchiment dentaire', meta: 'Un sourire plus clair et lumineux' },
+        { title: 'Incisive remplacée', meta: 'Prothèse partielle, sourire harmonieux' },
+        { title: 'Blanchiment', meta: 'Un sourire plus clair et lumineux' },
       ],
       cta: 'Réserver une consultation',
       note: 'Photos publiées par le cabinet ; les résultats varient d’un patient à l’autre selon chaque cas.',
@@ -1816,12 +1867,16 @@ const I18N = {
       counter: '{i} sur {n}',
     },
     surgery: {
-      eyebrow: 'Cas chirurgical',
-      title: ['Extraction chirurgicale', 'd’une dent de sagesse incluse'],
-      sub: 'Une dent de sagesse incluse n’a pas trouvé assez de place pour sortir : elle reste dans l’os ou penche vers la dent voisine, et peut provoquer douleur, infection ou pression sur les dents. Ici, la radiographie panoramique a révélé une dent de sagesse inférieure incluse et inclinée, extraite chirurgicalement en toute sécurité.',
-      xrays: [
-        { cap: 'Radiographie panoramique — la base du diagnostic', alt: 'Le docteur tient la radiographie panoramique d’un cas de dent de sagesse incluse' },
-        { cap: 'Dent incluse et inclinée', alt: 'Radiographie rapprochée montrant la dent de sagesse inférieure incluse, inclinée vers la dent voisine' },
+      eyebrow: 'Un cas publié par le docteur',
+      title: ['Extraction d’une dent', 'de sagesse inférieure incluse'],
+      sub: 'Une dent de sagesse incluse n’a pas trouvé assez de place pour sortir : elle reste dans l’os ou penche vers la dent voisine, et peut provoquer douleur, infection ou pression sur les dents. Voici un cas publié par le docteur : la radiographie avant l’extraction montre une dent de sagesse inférieure incluse, puis la dent après son retrait chirurgical en toute sécurité.',
+      region: 'Photos du cas de dent de sagesse — glissez ou utilisez les flèches',
+      prev: 'Image précédente', next: 'Image suivante', goto: 'Afficher l’image',
+      before: 'Avant', after: 'Après', zoom: 'Agrandir : {s}',
+      slides: [
+        { cap: 'Radiographie panoramique avant l’extraction', alt: 'Radiographie panoramique montrant une dent de sagesse inférieure incluse, signalée par des flèches' },
+        { cap: 'Dent incluse et inclinée — vue rapprochée', alt: 'Radiographie rapprochée de la dent de sagesse inférieure incluse, inclinée vers la dent voisine' },
+        { cap: 'La dent après l’extraction chirurgicale', alt: 'La dent de sagesse après son extraction chirurgicale' },
       ],
       tile: 'Chaque étape vous est expliquée à l’avance, pour aborder l’intervention sereinement.',
       stepsTitle: 'Comment se déroule l’intervention ?',
@@ -1849,7 +1904,7 @@ const I18N = {
         { title: '4,8 ★ sur Google', desc: 'Note des patients du cabinet sur Google Maps, sur 17 avis.' },
         { title: 'Chirurgien-dentiste', desc: 'Expérience des cas chirurgicaux comme les dents de sagesse incluses, en plus des soins courants.' },
         { title: 'Résultats publiés', desc: 'De vrais cas avant / après partagés régulièrement par le docteur sur Instagram.' },
-        { title: 'Rendez-vous facile', desc: 'Deux numéros pour appeler ou écrire sur WhatsApp, et des horaires étendus toute la semaine.' },
+        { title: 'Rendez-vous facile', desc: 'Deux numéros pour appeler, WhatsApp pour réserver vite, et des horaires étendus toute la semaine.' },
       ],
     },
     testimonials: {
@@ -1883,7 +1938,7 @@ const I18N = {
       sub: 'Des réponses claires aux questions les plus posées avant une première visite.',
       items: [
         { q: 'Comment prendre rendez-vous ?',
-          a: 'Appelez-nous ou écrivez-nous sur WhatsApp au 0799 52 96 23 ou au 0561 64 49 82 : nous vous proposerons le premier créneau disponible et vous le confirmerons.',
+          a: 'Appelez-nous au 0799 52 96 23 ou au 0561 64 49 82, ou écrivez-nous sur WhatsApp au 0799 52 96 23 : nous vous proposerons le premier créneau disponible et vous le confirmerons.',
           link: 'Réserver sur WhatsApp', href: 'wa' },
         { q: 'L’extraction chirurgicale d’une dent de sagesse est-elle douloureuse ?',
           a: 'L’intervention se fait sous anesthésie locale : elle est en principe indolore. Un gonflement ou une gêne légère peut apparaître les premiers jours et diminue progressivement avec le traitement prescrit et les consignes.',
@@ -1903,7 +1958,7 @@ const I18N = {
     location: {
       eyebrow: 'Rendez-vous & accès',
       title: ['Prenez rendez-vous', 'et venez nous voir à Batna'],
-      sub: 'Rendez-vous par téléphone ou WhatsApp sur l’un des deux numéros. Ouvrez le cabinet dans Google Maps pour obtenir l’itinéraire.',
+      sub: 'Rendez-vous par téléphone sur l’un des deux numéros, ou sur WhatsApp au 0799 52 96 23. Ouvrez le cabinet dans Google Maps pour obtenir l’itinéraire.',
       phoneLabel: 'Téléphone & WhatsApp',
       call: 'Appeler', whatsapp: 'WhatsApp',
       callAria: 'Appeler le {s}', waAria: 'Écrire au {s} sur WhatsApp',
@@ -1993,7 +2048,7 @@ addEventListener('resize', fitRem);
 /* data-wa="" → booking message · "service:i" → booking for service i · "surgery" · "inquiry".
    data-wa-num="1" sends to the second number (default = CLINIC.phones[0]). */
 function waHref(spec = '', num = 0) {
-  const phone = CLINIC.phones[num] || CLINIC.phones[0];
+  const phone = (CLINIC.phones[num] && CLINIC.phones[num].wa) ? CLINIC.phones[num] : CLINIC.phones[0];
   const [kind, i] = String(spec).split(':');
   let msg = t('wa.general');
   if (kind === 'service') msg = t('wa.service').replace('{s}', t(`services.items.${i}.title`));
@@ -2211,7 +2266,7 @@ function renderStatic() {
     <li data-iv="y:26" data-iv-delay="${i * 90}" data-iv-cfg="190,26">
       <a class="svc-card" data-wa="service:${i}" target="_blank" rel="noopener noreferrer">
         <div class="svc-media">
-          <img src="${SRC(s.id)}"${s.pos ? ` style="object-position:${s.pos}"` : ''} alt="" loading="lazy" decoding="async" data-i18n-attr="alt:services.items.${i}.alt" />
+          <img src="${SRC(s.id, 720, 450)}"${s.pos ? ` style="object-position:${s.pos}"` : ''} alt="" loading="lazy" decoding="async" data-i18n-attr="alt:services.items.${i}.alt" />
           <span class="svc-icon" aria-hidden="true"><svg><use href="#i-${s.icon}"/></svg></span>
           <span class="svc-num" dir="ltr">${pad2(i + 1)}</span>
         </div>
@@ -2226,16 +2281,32 @@ function renderStatic() {
       </a>
     </li>`).join('');
 
-  /* case gallery (opens the lightbox) */
-  $('#galGrid').innerHTML = MEDIA.cases.map((c, i) => `
-    <button class="gal-card" type="button" data-lb="cases:${i}" data-iv="y:36" data-iv-delay="${i * 110}" data-iv-cfg="180,26">
-      <span class="gal-media">
-        <img src="${SRC(c.src)}" alt="" loading="lazy" decoding="async" data-i18n-attr="alt:results.cases.${i}.title" />
-        <span class="gal-num" dir="ltr">${pad2(i + 1)}</span>
-        <span class="gal-zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
-      </span>
-      <span class="gal-meta"><strong class="gal-t" data-i18n="results.cases.${i}.title"></strong><span class="gal-d" data-i18n="results.cases.${i}.meta"></span></span>
-    </button>`).join('');
+  /* before / after comparison sliders */
+  $('#baGrid').innerHTML = MEDIA.cases.map((c, i) => `
+    <article class="ba-card" data-iv="y:40" data-iv-delay="${i * 120}" data-iv-cfg="180,26">
+      <div class="ba-frame" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-case="${i}">
+        <img class="ba-after" src="${SRC(c.after)}" alt="" loading="lazy" decoding="async" draggable="false" />
+        <img class="ba-before" src="${SRC(c.before)}" alt="" loading="lazy" decoding="async" draggable="false" />
+        <span class="ba-label ba-label--before" data-i18n="results.before"></span>
+        <span class="ba-label ba-label--after" data-i18n="results.after"></span>
+        <span class="ba-line" aria-hidden="true"></span>
+        <span class="ba-handle" aria-hidden="true"><svg><use href="#i-drag"/></svg></span>
+      </div>
+      <div class="ba-meta">
+        <div><h3 data-i18n="results.cases.${i}.title"></h3><p data-i18n="results.cases.${i}.meta"></p></div>
+        <span class="ba-hint"><svg aria-hidden="true"><use href="#i-drag"/></svg><span data-i18n="results.howTitle"></span></span>
+      </div>
+    </article>`).join('');
+
+  /* wisdom-tooth case slider */
+  $('#sgTrack').innerHTML = MEDIA.wisdom.map((w, i) => `
+    <figure class="sg-slide">
+      <button class="sg-shot" type="button" data-lb="wisdom:${i}">
+        <img src="${SRC(w.src)}" alt="" loading="lazy" decoding="async" draggable="false" data-i18n-attr="alt:surgery.slides.${i}.alt" />
+        <span class="sg-cap"><span class="sg-tag${w.after ? ' sg-tag--after' : ''}" data-i18n="surgery.${w.after ? 'after' : 'before'}"></span><span data-i18n="surgery.slides.${i}.cap"></span></span>
+        <span class="sg-zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+      </button>
+    </figure>`).join('');
 
   /* surgery: steps + aftercare tips */
   $('#sgSteps').innerHTML = I18N.ar.surgery.steps.map((_, i) => `
@@ -2287,7 +2358,7 @@ function renderStatic() {
       <a class="loc-link" href="tel:${p.tel}" dir="ltr">${esc(p.display)}</a>
       <span class="loc-phone-act">
         <a class="loc-mini" href="tel:${p.tel}" data-aria="location.callAria" data-num="${esc(p.display)}"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="location.call"></span></a>
-        <a class="loc-mini loc-mini--wa" data-wa="" data-wa-num="${i}" data-aria="location.waAria" data-num="${esc(p.display)}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="location.whatsapp"></span></a>
+        ${p.wa ? `<a class="loc-mini loc-mini--wa" data-wa="" data-wa-num="${i}" data-aria="location.waAria" data-num="${esc(p.display)}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="location.whatsapp"></span></a>` : ''}
       </span>
     </div>`).join('');
 
@@ -2478,13 +2549,12 @@ function initCollection() {
 
 /* ---------- Lightbox (case gallery + X-rays) ---------- */
 const LB_SETS = {
-  cases: () => MEDIA.cases.map((c, i) => ({ src: c.src, title: t(`results.cases.${i}.title`), meta: t(`results.cases.${i}.meta`) })),
-  xray: () => MEDIA.xrays.map((x, i) => ({ src: x.src, title: t(`surgery.xrays.${i}.cap`), meta: t(`surgery.xrays.${i}.alt`) })),
+  wisdom: () => MEDIA.wisdom.map((w, i) => ({ src: w.src, title: t(`surgery.slides.${i}.cap`), meta: t(w.after ? 'surgery.after' : 'surgery.before') })),
 };
 function initLightbox() {
   const lb = $('#lb'), fig = $('#lbFig'), img = $('#lbImg'), title = $('#lbTitle'), meta = $('#lbMeta'), count = $('#lbCount');
   const prev = $('#lbPrev'), next = $('#lbNext'), closeBtn = $('#lbClose');
-  let set = 'cases', idx = 0, opener = null, open = false, hideTimer = 0;
+  let set = 'wisdom', idx = 0, opener = null, open = false, hideTimer = 0;
   const items = () => LB_SETS[set]();
   const render = () => {
     const list = items(), it = list[idx];
@@ -2541,14 +2611,151 @@ function initLightbox() {
   });
   /* accessible names for the gallery buttons */
   const label = () => {
-    $$('[data-lb^="cases:"]').forEach((b) => {
+    $$('[data-lb^="wisdom:"]').forEach((b) => {
       const i = +b.dataset.lb.split(':')[1];
-      b.setAttribute('aria-label', t('results.open').replace('{s}', t(`results.cases.${i}.title`)));
+      b.setAttribute('aria-label', t('surgery.zoom').replace('{s}', t(`surgery.slides.${i}.cap`)));
     });
     if (open) render();
   };
   label();
   langHooks.push(label);
+}
+
+/* ---------- Before / After comparison sliders ---------- */
+function initBeforeAfter() {
+  $$('.ba-frame').forEach((frame, i) => {
+    const before = frame.querySelector('.ba-before');
+    const after = frame.querySelector('.ba-after');
+    const line = frame.querySelector('.ba-line');
+    const handle = frame.querySelector('.ba-handle');
+    const lblB = frame.querySelector('.ba-label--before');
+    const lblA = frame.querySelector('.ba-label--after');
+    /* p = % of the frame showing BEFORE, measured from the reading-start edge */
+    const render = (v) => {
+      const p = clamp(v.p, 0, 100);
+      const rtl = isRTL();
+      const left = rtl ? 100 - p : p; // physical x of the divider
+      before.style.clipPath = rtl ? `inset(0 0 0 ${100 - p}%)` : `inset(0 ${100 - p}% 0 0)`;
+      line.style.left = left + '%';
+      handle.style.left = left + '%';
+      lblB.style.opacity = clamp(p / 20, 0, 1);
+      lblA.style.opacity = clamp((100 - p) / 20, 0, 1);
+      frame.setAttribute('aria-valuenow', Math.round(p));
+      frame.setAttribute('aria-valuetext', `${Math.round(p)}%`);
+    };
+    const sp = new Spring({ p: 50 }, { tension: 260, friction: 30 }, render);
+    const FOLLOW = { tension: 900, friction: 60 };
+    let dragging = false, hintTimers = [];
+    const cancelHint = () => { hintTimers.forEach(clearTimeout); hintTimers = []; };
+    const pFromEvent = (e) => {
+      const r = frame.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * 100;
+      return clamp(isRTL() ? 100 - x : x, 0, 100);
+    };
+    frame.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      dragging = true; cancelHint();
+      try { frame.setPointerCapture(e.pointerId); } catch (err) {}
+      frame.classList.add('is-drag');
+      sp.to({ p: pFromEvent(e) }, { config: FOLLOW });
+    });
+    frame.addEventListener('pointermove', (e) => { if (dragging) sp.to({ p: pFromEvent(e) }, { config: FOLLOW }); });
+    const end = () => { dragging = false; frame.classList.remove('is-drag'); };
+    frame.addEventListener('pointerup', end);
+    frame.addEventListener('pointercancel', end);
+    frame.addEventListener('lostpointercapture', end);
+    frame.addEventListener('keydown', (e) => {
+      const rtl = isRTL();
+      let target = sp.tgt.p;
+      if (e.key === 'ArrowLeft') target += rtl ? 5 : -5;
+      else if (e.key === 'ArrowRight') target += rtl ? -5 : 5;
+      else if (e.key === 'Home') target = 0;
+      else if (e.key === 'End') target = 100;
+      else return;
+      e.preventDefault(); cancelHint();
+      sp.to({ p: clamp(target, 0, 100) }, { config: { tension: 300, friction: 30 } });
+    });
+    /* gentle "drag me" hint when first seen */
+    onView(frame, () => {
+      if (RM) return;
+      const HINT = { tension: 120, friction: 16 };
+      const base = 450 + i * 160;
+      hintTimers.push(setTimeout(() => sp.to({ p: 32 }, { config: HINT }), base));
+      hintTimers.push(setTimeout(() => sp.to({ p: 66 }, { config: HINT }), base + 750));
+      hintTimers.push(setTimeout(() => sp.to({ p: 50 }, { config: HINT }), base + 1500));
+    });
+    const label = () => {
+      const name = t(`results.cases.${i}.title`);
+      frame.setAttribute('aria-label', t('results.sliderLabel').replace('{s}', name));
+      before.alt = t('results.beforeAlt').replace('{s}', name);
+      after.alt = t('results.afterAlt').replace('{s}', name);
+      render(sp.cur);
+    };
+    label();
+    langHooks.push(label);
+  });
+}
+
+/* ---------- Wisdom-tooth slider (scroll-snap track; native swipe on touch, mouse drag on desktop) ---------- */
+function initWisdom() {
+  const track = $('#sgTrack'), dots = $('#sgDots'), prev = $('#sgPrev'), next = $('#sgNext');
+  const slides = $$('.sg-slide', track), n = slides.length;
+  let idx = 0;
+  const offset = (c) => {
+    const tr = track.getBoundingClientRect(), r = c.getBoundingClientRect();
+    return isRTL() ? tr.right - r.right : r.left - tr.left;
+  };
+  const update = () => {
+    let best = 0, bestD = Infinity;
+    slides.forEach((c, i) => { const dd = Math.abs(offset(c)); if (dd < bestD) { bestD = dd; best = i; } });
+    idx = best;
+    prev.disabled = idx === 0; next.disabled = idx === n - 1;
+    renderDots(dots, n, idx, go, 'surgery.goto');
+  };
+  function go(i) {
+    const j = clamp(i, 0, n - 1);
+    track.scrollBy({ left: (isRTL() ? -1 : 1) * offset(slides[j]), behavior: RM ? 'auto' : 'smooth' });
+  }
+  prev.addEventListener('click', () => go(idx - 1));
+  next.addEventListener('click', () => go(idx + 1));
+  track.addEventListener('keydown', (e) => {
+    const fwd = isRTL() ? 'ArrowLeft' : 'ArrowRight', back = isRTL() ? 'ArrowRight' : 'ArrowLeft';
+    const map = { [fwd]: idx + 1, [back]: idx - 1, Home: 0, End: n - 1 };
+    if (e.key in map) { e.preventDefault(); go(map[e.key]); }
+  });
+  /* mouse drag; a real drag never opens the zoom */
+  let drag = null;
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, left: track.scrollLeft, moved: false, id: e.pointerId, start: idx };
+  });
+  track.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) < 6) return;
+    if (!drag.moved) { drag.moved = true; track.classList.add('is-dragging'); track.setPointerCapture(drag.id); }
+    track.scrollLeft = drag.left - dx;
+  });
+  const endDrag = (e) => {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    const { moved, x, start } = drag;
+    drag = null;
+    if (!moved) return;
+    track.classList.remove('is-dragging');
+    const swallow = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
+    track.addEventListener('click', swallow, { capture: true, once: true });
+    setTimeout(() => track.removeEventListener('click', swallow, { capture: true }), 60);
+    const dx = e.clientX - x, dir = (isRTL() ? 1 : -1) * Math.sign(dx);
+    update();
+    go(Math.abs(dx) > 40 && idx === start ? idx + dir : idx);
+  };
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  let raf = 0;
+  track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+  addEventListener('resize', update);
+  update();
+  langHooks.push(() => { track.scrollLeft = 0; update(); });
 }
 
 /* ---------- Video testimonial (custom controls; the frame crops the Instagram bars) ---------- */
@@ -2851,6 +3058,8 @@ applyLang(LANG);
 initInview();
 initCollection();
 initLightbox();
+initBeforeAfter();
+initWisdom();
 initVideo();
 initFaq();
 initLocation();
